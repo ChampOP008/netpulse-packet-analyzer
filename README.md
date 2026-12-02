@@ -1,30 +1,48 @@
 <div align="center">
 
-# 📡 NetPulse WireScope
+# 📡 NetPulse Packet Analyzer
 
-**Wireshark-Inspired Network Packet Capture, Protocol Breakdown & Anomaly Analyzer**
+**Python Binary PCAP Parser & TypeScript Wireshark-Style Traffic Inspector**
 
-[![React](https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
-[![Network Security](https://img.shields.io/badge/Focus-Traffic_Analysis-38BDF8?style=for-the-badge)](#)
-[![Netlify Ready](https://img.shields.io/badge/Netlify-Ready-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://www.netlify.com/)
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![React](https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Wireshark](https://img.shields.io/badge/Wireshark-PCAP%20/%20JSON-1679A7?style=for-the-badge&logo=wireshark&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 
 </div>
 
 ---
 
-## 🎯 Features
-- **Multi-Protocol Packet Table**: Inspect `TLSv1.3`, `DNS`, `HTTP`, `SSH`, and `TCP` frames with instant search and protocol filters.
-- **Automated Anomaly Detection**: Flags SSH brute-force probes, unencrypted HTTP credential posts, DB port scans, and high-entropy DNS tunneling queries.
-- **Frame & Hex Inspector**: Click any packet row to inspect flags, byte lengths, and hex payloads.
-- **JSON Capture Upload & Export**: Load custom `.json` packet captures or export filtered reports.
+## 🎯 Overview
+NetPulse combines a **pure-Python libpcap (`.pcap`) binary frame parser & anomaly engine (`engine/netpulse.py`)** with a **TypeScript + React** packet table, hex/ASCII frame dissector, and Wireshark JSON upload inspector.
 
-## 💻 Run Locally
+### ✨ Key Capabilities
+- **Binary `.pcap` & JSON Dissector**: Decodes Ethernet II, IPv4, TCP flags (`SYN/ACK/PSH`), and UDP/DNS headers using Python `struct`.
+- **IDS Signature Engine (`engine/signatures.py`)**: Detects SSH brute-force probes, MySQL/PostgreSQL external SYN scans, cleartext HTTP login credentials, and high-entropy DNS tunneling subdomains (Shannon entropy > `3.4`).
+- **Interactive Filter Matrix**: Filter frames by protocol (`TLSv1.3`, `DNS`, `SSH`, `HTTP`, `TCP`), IP/port search, or anomalies-only view.
+
+---
+
+## 💻 Quick Start
+
+### Python PCAP CLI
+```bash
+# Inspect sample anomalies or pass a real .pcap / .json capture
+python3 -m engine.netpulse inspect --anomalies-only
+python3 -m engine.netpulse inspect ./capture.pcap --json
+python3 -m unittest discover -s tests -v
+```
+
+### TypeScript Web UI
 ```bash
 git clone https://github.com/ChampOP008/netpulse-packet-analyzer.git
 cd netpulse-packet-analyzer
 npm install
 npm run dev
 ```
+
+---
 
 ## 👤 Author
 **Abhay Dinesh Naik** — [github.com/ChampOP008](https://github.com/ChampOP008) · `nabhay858@gmail.com`

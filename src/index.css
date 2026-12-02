@@ -6,6 +6,33 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
+:root {
+  --net-bg: #060a10;
+  --net-surface: #0b111a;
+  --net-cyan: #38bdf8;
+  --net-amber: #fbbf24;
+  --net-rose: #fb7185;
+}
+
 body {
   font-family: var(--font-sans);
+  background-color: var(--net-bg);
+  background-image:
+    radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.08), transparent 45%),
+    radial-gradient(circle at 88% 10%, rgba(14, 165, 233, 0.05), transparent 35%);
+}
+
+.hex-frame-grid {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.packet-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.packet-scroll::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.28);
+  border-radius: 9999px;
 }
