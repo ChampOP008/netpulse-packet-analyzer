@@ -4,6 +4,8 @@
 
 **Python Binary PCAP Parser & TypeScript Wireshark-Style Traffic Inspector**
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-netpulse--analyzer--abhay.netlify.app-10B981?style=for-the-badge&logo=netlify&logoColor=white)](https://netpulse-analyzer-abhay.netlify.app)
+[![CI](https://img.shields.io/github/actions/workflow/status/ChampOP008/netpulse-packet-analyzer/ci.yml?branch=main&style=for-the-badge&label=CI_Build)](https://github.com/ChampOP008/netpulse-packet-analyzer/actions)
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
